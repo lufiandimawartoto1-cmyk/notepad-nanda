@@ -587,3 +587,21 @@ async function saveNote(text){
 }
 
 async function loadNotes(){
+#Requires AutoHotkey v2.0
+
+; Jalankan Notepad
+Run "notepad.exe"
+WinWaitActive "Untitled - Notepad"
+
+Sleep 500
+
+; Tambahkan kalimat pertama
+SendText "Halo, ini adalah kalimat pertama."
+
+Sleep 2000
+
+; Hapus semua isi
+Send "^a"      ; Ctrl + A
+Sleep 100
+Send "{Backspace}"
+Sleep 1000
