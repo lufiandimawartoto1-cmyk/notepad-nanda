@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NOTEPAD NANDA</title>
+<title>NOTEPAD FAHRI</title>
 
 <style>
 
@@ -301,7 +301,7 @@ body{
 <div class="container">
 
 <div class="title">
-⚡️ NOTEPAD NANDA⚡️
+⚡️ NOTEPAD FAHRI⚡️
 </div>
 
 <div class="search-box">
@@ -344,7 +344,7 @@ Setiap baris bisa di-copy sendiri ✨
 let totalLine = 0;
 
 const API_URL =
-"https://nanda.alihsb026.workers.dev";
+"https://fahri.alihsb026.workers.dev";
 
 function autoResize(el){
 
@@ -587,21 +587,51 @@ async function saveNote(text){
 }
 
 async function loadNotes(){
-#Requires AutoHotkey v2.0
 
-; Jalankan Notepad
-Run "notepad.exe"
-WinWaitActive "Untitled - Notepad"
+    const res =
+    await fetch(API_URL + "/notes");
 
-Sleep 500
+    const data =
+    await res.json();
 
-; Tambahkan kalimat pertama
-SendText "Halo, ini adalah kalimat pertama."
+    document.getElementById(
+        "editorBox"
+    ).innerHTML = "";
 
-Sleep 2000
+    totalLine = 0;
 
-; Hapus semua isi
-Send "^a"      ; Ctrl + A
-Sleep 100
-Send "{Backspace}"
-Sleep 1000
+    data.results.forEach(note=>{
+
+        addLine(
+            note.text,
+            note.id
+        );
+
+    });
+
+    if(data.results.length === 0){
+
+        addLine();
+
+    }
+
+}
+
+function clearAll(){
+
+    document.getElementById(
+        "editorBox"
+    ).innerHTML = "";
+
+    totalLine = 0;
+
+    addLine();
+
+}
+
+loadNotes();
+
+</script>
+
+</body>
+</html>
