@@ -4,632 +4,618 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NOTEPAD FAHRI</title>
+<title>RODA PUTAR NAMA</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    background:#000;
-    font-family:Arial, sans-serif;
-    color:white;
-    padding:30px;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #111827, #1e3a8a);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
 }
 
-.container{
-    max-width:1100px;
-    margin:auto;
+h1 {
+    margin: 0;
+    padding: 20px;
+    background: #2563eb;
+    font-size: 30px;
 }
 
-.title{
-    text-align:center;
-    font-size:45px;
-    font-weight:bold;
-    margin-bottom:30px;
-
-    color:#00ffe1;
-
-    text-shadow:
-    0 0 10px #00ffe1,
-    0 0 20px #00ffe1,
-    0 0 40px #00ffe1;
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
 }
 
-.editor-box{
-    background:#050505;
-
-    border:2px solid #00ffe1;
-    border-radius:25px;
-
-    padding:25px;
-
-    box-shadow:
-    0 0 20px #00ffe188,
-    inset 0 0 20px #00ffe122;
+.game {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    align-items: flex-start;
 }
 
-.line-input{
-    display:flex;
-    gap:15px;
-    align-items:flex-start;
-    margin-bottom:20px;
+.wheel-area {
+    position: relative;
 }
 
-.line-number{
-    width:50px;
-    min-width:50px;
-    height:50px;
-
-    border-radius:12px;
-
-    border:1px solid #00ffe1;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    color:#00ffe1;
-    font-weight:bold;
-
-    background:#111;
-
-    box-shadow:
-    0 0 10px #00ffe155;
+canvas {
+    background: white;
+    border-radius: 50%;
+    max-width: 90vw;
+    height: auto;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
 }
 
-.note-input{
-    flex:1;
-
-    background:#0a0a0a;
-
-    border:1px solid #00ffe1;
-    border-radius:14px;
-
-    padding:18px;
-
-    color:white;
-
-    font-size:18px;
-    line-height:1.9;
-
-    outline:none;
-
-    resize:none;
-    overflow:hidden;
-
-    min-height:80px;
-
-    font-family:Arial, sans-serif;
-
-    white-space:pre-wrap;
-    overflow-wrap:break-word;
-    word-break:break-word;
-
-    box-shadow:
-    0 0 10px #00ffe133;
+.pointer {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 40px solid #ef4444;
+    z-index: 5;
 }
 
-.note-input:focus{
-
-    box-shadow:
-    0 0 20px #00ffe1;
-
+.panel {
+    width: 320px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
 }
 
-.copy-btn{
-    width:60px;
-    min-width:60px;
-    height:60px;
-
-    border:none;
-    border-radius:14px;
-
-    background:#00ff88;
-    color:black;
-
-    font-size:22px;
-    font-weight:bold;
-
-    cursor:pointer;
-
-    box-shadow:
-    0 0 15px #00ff88;
-
-    transition:0.3s;
+input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 16px;
 }
 
-.copy-btn:hover{
-
-    transform:scale(1.08);
-
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.delete-btn{
-    width:60px;
-    min-width:60px;
-    height:60px;
-
-    border:none;
-    border-radius:14px;
-
-    background:#ff3355;
-    color:white;
-
-    font-size:24px;
-    font-weight:bold;
-
-    cursor:pointer;
-
-    box-shadow:
-    0 0 15px #ff3355;
-
-    transition:0.3s;
+.btn-add {
+    background: #22c55e;
+    color: white;
+    width: 100%;
 }
 
-.delete-btn:hover{
-
-    transform:scale(1.08);
-
+.btn-spin {
+    background: #f59e0b;
+    color: white;
+    font-size: 22px;
+    padding: 15px 40px;
 }
 
-.button-group{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    margin-top:30px;
-    flex-wrap:wrap;
+.btn-clear {
+    background: #ef4444;
+    color: white;
 }
 
-.main-btn{
-    border:none;
-
-    padding:15px 30px;
-
-    border-radius:14px;
-
-    font-size:16px;
-    font-weight:bold;
-
-    cursor:pointer;
-
-    transition:0.3s;
+.btn-delete {
+    background: #dc2626;
+    color: white;
+    padding: 5px 10px;
+    font-size: 13px;
 }
 
-.add-btn{
-    background:#00ff88;
-    color:black;
-
-    box-shadow:
-    0 0 20px #00ff88;
+#namesList {
+    text-align: left;
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
 }
 
-.copy-all-btn{
-    background:#00aaff;
-    color:white;
-
-    box-shadow:
-    0 0 20px #00aaff;
+.name-item {
+    background: rgba(0,0,0,0.25);
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.clear-btn{
-    background:#ff3355;
-    color:white;
-
-    box-shadow:
-    0 0 20px #ff3355;
+#winner {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #facc15;
+    min-height: 40px;
 }
 
-.main-btn:hover{
-
-    transform:scale(1.08);
-
+.auto-delete {
+    margin-top: 15px;
+    text-align: left;
 }
 
-.info{
-    text-align:center;
-    margin-top:20px;
-    color:#aaa;
-    font-size:15px;
-}
-
-@media(max-width:700px){
-
-    .line-input{
-        flex-wrap:wrap;
+@media(max-width: 700px) {
+    h1 {
+        font-size: 24px;
     }
 
-    .copy-btn,
-    .delete-btn{
-        width:48%;
+    .panel {
+        width: 100%;
     }
-
 }
-
-.search-box{
-    margin-bottom:25px;
-}
-
-#searchInput{
-    width:100%;
-
-    background:#0a0a0a;
-
-    border:2px solid #00ffe1;
-    border-radius:16px;
-
-    padding:18px 22px;
-
-    color:white;
-
-    font-size:18px;
-
-    outline:none;
-
-    box-shadow:
-    0 0 15px #00ffe144,
-    inset 0 0 10px #00ffe122;
-
-    transition:0.3s;
-}
-
-#searchInput:focus{
-
-    box-shadow:
-    0 0 25px #00ffe1;
-
-}
-
-.highlight-note{
-
-    border:2px solid #00ff88 !important;
-
-    box-shadow:
-    0 0 25px #00ff88 !important;
-
-}
-
 </style>
 </head>
 
 <body>
 
+<h1>🎡 RODA PUTAR NAMA 🎡</h1>
+
 <div class="container">
 
-<div class="title">
-⚡️ NOTEPAD FAHRI⚡️
-</div>
+    <div class="game">
 
-<div class="search-box">
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="🔍 Cari kata di semua note..."
-        onkeyup="searchNotes()"
-    >
-</div>
+        <div class="wheel-area">
 
-<div class="editor-box" id="editorBox">
+            <div class="pointer"></div>
 
-</div>
+            <canvas id="wheel" width="550" height="550"></canvas>
 
-<div class="button-group">
+            <br>
 
-<button class="main-btn add-btn" onclick="addLine()">
-➕ TAMBAH BARIS
-</button>
+            <button class="btn-spin" onclick="spinWheel()">
+                🎯 PUTAR!
+            </button>
 
-<button class="main-btn copy-all-btn" onclick="copyAll()">
-📋 COPY SEMUA
-</button>
+            <div id="winner"></div>
 
-<button class="main-btn clear-btn" onclick="clearAll()">
-🗑 CLEAR
-</button>
+        </div>
 
-</div>
+        <div class="panel">
 
-<div class="info">
-Setiap baris bisa di-copy sendiri ✨
-</div>
+            <h2>👥 DAFTAR NAMA</h2>
+
+            <input
+                type="text"
+                id="nameInput"
+                placeholder="Masukkan nama..."
+                onkeydown="handleEnter(event)"
+            >
+
+            <button class="btn-add" onclick="addName()">
+                ➕ TAMBAH NAMA
+            </button>
+
+            <div class="auto-delete">
+                <label>
+                    <input type="checkbox" id="autoDelete">
+                    Hapus pemenang otomatis
+                </label>
+            </div>
+
+            <div id="namesList"></div>
+
+            <button class="btn-clear" onclick="clearNames()">
+                🗑️ HAPUS SEMUA
+            </button>
+
+        </div>
+
+    </div>
 
 </div>
 
 <script>
 
-let totalLine = 0;
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
 
-const API_URL =
-"https://fahri.alihsb026.workers.dev";
+let names = JSON.parse(localStorage.getItem("wheelNames")) || [
+    "ARIF",
+    "NANDA",
+    "ADIARTA",
+    "ZAINI"
+];
 
-function autoResize(el){
+let currentRotation = 0;
+let spinning = false;
 
-    el.style.height = "80px";
+const colors = [
+    "#ef4444",
+    "#f97316",
+    "#eab308",
+    "#22c55e",
+    "#06b6d4",
+    "#3b82f6",
+    "#8b5cf6",
+    "#ec4899"
+];
 
-    el.style.height =
-    el.scrollHeight + "px";
 
+// ==========================
+// SIMPAN DATA
+// ==========================
+
+function saveNames() {
+    localStorage.setItem("wheelNames", JSON.stringify(names));
 }
 
-document.addEventListener("input", function(e){
 
-    if(e.target.classList.contains("note-input")){
+// ==========================
+// GAMBAR RODA
+// ==========================
 
-        autoResize(e.target);
+function drawWheel() {
 
-    }
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = canvas.width / 2 - 10;
 
-});
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-function addLine(value="", noteId=null){
+    if (names.length === 0) {
 
-    totalLine++;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#374151";
+        ctx.fill();
 
-    const editor =
-    document.getElementById("editorBox");
-
-    const div =
-    document.createElement("div");
-
-    div.className = "line-input";
-
-    div.id = "line-"+totalLine;
-
-    div.setAttribute("data-id", noteId || "");
-
-    div.innerHTML = `
-
-        <div class="line-number">
-            ${totalLine}
-        </div>
-
-        <textarea
-            class="note-input"
-            placeholder="Tulis sesuatu..."
-        >${value}</textarea>
-
-        <button
-            class="copy-btn"
-            onclick="copyLine(this)"
-        >
-            📋
-        </button>
-
-        <button
-            class="delete-btn"
-            onclick="deleteLine(this)"
-        >
-            ✖️
-        </button>
-
-    `;
-
-    editor.appendChild(div);
-
-    const textarea =
-    div.querySelector(".note-input");
-
-    autoResize(textarea);
-
-    textarea.addEventListener("change", async ()=>{
-
-        if(textarea.value.trim() !== ""){
-
-            const result =
-            await saveNote(textarea.value);
-
-            if(result.id){
-
-                div.setAttribute(
-                    "data-id",
-                    result.id
-                );
-
-            }
-
-        }
-
-    });
-
-}
-
-function copyTextReal(text){
-
-    const temp =
-    document.createElement("textarea");
-
-    temp.value = text;
-
-    document.body.appendChild(temp);
-
-    temp.select();
-
-    temp.setSelectionRange(0, 999999);
-
-    document.execCommand("copy");
-
-    document.body.removeChild(temp);
-
-}
-
-function copyLine(button){
-
-    const textarea =
-    button.parentElement.querySelector(".note-input");
-
-    const text =
-    textarea.value;
-
-    copyTextReal(text);
-
-    button.innerHTML = "✅";
-
-    setTimeout(()=>{
-
-        button.innerHTML = "📋";
-
-    },1000);
-
-}
-
-async function deleteLine(button){
-
-    const line =
-    button.parentElement;
-
-    const noteId =
-    line.getAttribute("data-id");
-
-    if(noteId){
-
-        await fetch(
-            API_URL + "/delete/" + noteId,
-            {
-                method:"DELETE"
-            }
+        ctx.fillStyle = "white";
+        ctx.font = "bold 28px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(
+            "Tambahkan nama",
+            centerX,
+            centerY
         );
 
+        return;
     }
 
-    line.remove();
+    const angle = (Math.PI * 2) / names.length;
 
-}
+    for (let i = 0; i < names.length; i++) {
 
-function copyAll(){
+        const startAngle =
+            currentRotation + i * angle;
 
-    const all =
-    document.querySelectorAll(".note-input");
+        const endAngle =
+            startAngle + angle;
 
-    let hasil = [];
+        // Bagian roda
+        ctx.beginPath();
 
-    all.forEach(x=>{
+        ctx.moveTo(centerX, centerY);
 
-        hasil.push(x.value);
-
-    });
-
-    const finalText =
-    hasil.join("\n\n");
-
-    copyTextReal(finalText);
-
-    alert("Semua note berhasil di copy!");
-
-}
-
-function searchNotes(){
-
-    const keyword =
-    document.getElementById("searchInput")
-    .value
-    .toLowerCase();
-
-    const allLines =
-    document.querySelectorAll(".line-input");
-
-    allLines.forEach(line=>{
-
-        const textarea =
-        line.querySelector(".note-input");
-
-        const text =
-        textarea.value.toLowerCase();
-
-        if(keyword !== "" && text.includes(keyword)){
-
-            line.style.display = "flex";
-
-            textarea.classList.add("highlight-note");
-
-        }else{
-
-            textarea.classList.remove("highlight-note");
-
-            if(keyword === ""){
-
-                line.style.display = "flex";
-
-            }else{
-
-                line.style.display = "none";
-
-            }
-
-        }
-
-    });
-
-}
-
-async function saveNote(text){
-
-    const res =
-    await fetch(API_URL + "/add", {
-
-        method:"POST",
-
-        headers:{
-            "Content-Type":"application/json"
-        },
-
-        body:JSON.stringify({
-            text:text
-        })
-
-    });
-
-    return await res.json();
-
-}
-
-async function loadNotes(){
-
-    const res =
-    await fetch(API_URL + "/notes");
-
-    const data =
-    await res.json();
-
-    document.getElementById(
-        "editorBox"
-    ).innerHTML = "";
-
-    totalLine = 0;
-
-    data.results.forEach(note=>{
-
-        addLine(
-            note.text,
-            note.id
+        ctx.arc(
+            centerX,
+            centerY,
+            radius,
+            startAngle,
+            endAngle
         );
 
-    });
+        ctx.closePath();
 
-    if(data.results.length === 0){
+        ctx.fillStyle = colors[i % colors.length];
 
-        addLine();
+        ctx.fill();
 
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 3;
+
+        ctx.stroke();
+
+
+        // Tulisan nama
+        ctx.save();
+
+        ctx.translate(centerX, centerY);
+
+        ctx.rotate(startAngle + angle / 2);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "white";
+        ctx.font = "bold 20px Arial";
+
+        ctx.shadowColor = "black";
+        ctx.shadowBlur = 4;
+
+        ctx.fillText(
+            names[i],
+            radius - 20,
+            7
+        );
+
+        ctx.restore();
     }
 
+
+    // Lingkaran tengah
+    ctx.beginPath();
+
+    ctx.arc(
+        centerX,
+        centerY,
+        45,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle = "#111827";
+    ctx.fill();
+
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.fillStyle = "white";
+    ctx.font = "bold 16px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "PUTAR",
+        centerX,
+        centerY + 6
+    );
 }
 
-function clearAll(){
 
-    document.getElementById(
-        "editorBox"
-    ).innerHTML = "";
+// ==========================
+// DAFTAR NAMA
+// ==========================
 
-    totalLine = 0;
+function updateList() {
 
-    addLine();
+    const list = document.getElementById("namesList");
 
+    list.innerHTML = "";
+
+    names.forEach((name, index) => {
+
+        const div = document.createElement("div");
+
+        div.className = "name-item";
+
+        div.innerHTML = `
+            <span>${index + 1}. ${name}</span>
+            <button
+                class="btn-delete"
+                onclick="deleteName(${index})">
+                ✕
+            </button>
+        `;
+
+        list.appendChild(div);
+    });
+
+    drawWheel();
 }
 
-loadNotes();
+
+// ==========================
+// TAMBAH NAMA
+// ==========================
+
+function addName() {
+
+    const input =
+        document.getElementById("nameInput");
+
+    const name =
+        input.value.trim();
+
+    if (name === "") {
+
+        alert("Masukkan nama terlebih dahulu!");
+
+        return;
+    }
+
+    names.push(name);
+
+    saveNames();
+
+    input.value = "";
+
+    updateList();
+
+    input.focus();
+}
+
+
+// ==========================
+// ENTER UNTUK TAMBAH
+// ==========================
+
+function handleEnter(event) {
+
+    if (event.key === "Enter") {
+
+        addName();
+
+    }
+}
+
+
+// ==========================
+// HAPUS NAMA
+// ==========================
+
+function deleteName(index) {
+
+    names.splice(index, 1);
+
+    saveNames();
+
+    updateList();
+}
+
+
+// ==========================
+// HAPUS SEMUA
+// ==========================
+
+function clearNames() {
+
+    if (names.length === 0) return;
+
+    const yakin =
+        confirm("Hapus semua nama?");
+
+    if (!yakin) return;
+
+    names = [];
+
+    saveNames();
+
+    document.getElementById("winner").innerText = "";
+
+    updateList();
+}
+
+
+// ==========================
+// PUTAR RODA
+// ==========================
+
+function spinWheel() {
+
+    if (spinning) return;
+
+    if (names.length < 2) {
+
+        alert("Minimal harus ada 2 nama!");
+
+        return;
+    }
+
+    spinning = true;
+
+    document.getElementById("winner").innerText =
+        "🎡 Memutar...";
+
+    // Jumlah putaran
+    const spins = 6 + Math.random() * 4;
+
+    const extraRotation =
+        spins * Math.PI * 2;
+
+    const randomRotation =
+        Math.random() * Math.PI * 2;
+
+    const startRotation =
+        currentRotation;
+
+    const targetRotation =
+        currentRotation +
+        extraRotation +
+        randomRotation;
+
+    const duration = 5000;
+
+    const startTime = performance.now();
+
+
+    function animate(time) {
+
+        const elapsed =
+            time - startTime;
+
+        let progress =
+            Math.min(elapsed / duration, 1);
+
+        // Ease out
+        const ease =
+            1 - Math.pow(1 - progress, 4);
+
+        currentRotation =
+            startRotation +
+            (targetRotation - startRotation) * ease;
+
+        drawWheel();
+
+        if (progress < 1) {
+
+            requestAnimationFrame(animate);
+
+        } else {
+
+            spinning = false;
+
+            determineWinner();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+
+// ==========================
+// TENTUKAN PEMENANG
+// ==========================
+
+function determineWinner() {
+
+    const angle =
+        (Math.PI * 2) / names.length;
+
+    /*
+       Pointer berada di bagian atas.
+       Kita cari posisi sudut yang
+       tepat berada di bawah pointer.
+    */
+
+    let normalized =
+        (Math.PI * 1.5 - currentRotation)
+        % (Math.PI * 2);
+
+    if (normalized < 0) {
+        normalized += Math.PI * 2;
+    }
+
+    const winnerIndex =
+        Math.floor(normalized / angle);
+
+    const winner =
+        names[winnerIndex];
+
+    document.getElementById("winner").innerText =
+        "🏆 PEMENANG: " + winner;
+
+
+    // Hapus otomatis
+    if (
+        document.getElementById("autoDelete").checked
+    ) {
+
+        setTimeout(() => {
+
+            names.splice(winnerIndex, 1);
+
+            saveNames();
+
+            updateList();
+
+        }, 1500);
+    }
+}
+
+
+// Jalankan pertama kali
+updateList();
 
 </script>
 
